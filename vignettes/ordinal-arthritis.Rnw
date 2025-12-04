@@ -31,7 +31,7 @@ library(VGAM)
 Now a cumulative model is fitted.
 
 <<eval=FALSE>>=
-cumart <- vglm(assessment ~ drug, family=cumulative(parallel=TRUE, link="logit"), 
+cumart <- vglm(assessment ~ drug, family=cumulative(parallel=TRUE, link="logitlink"), 
               data=arthritis)
 @
 

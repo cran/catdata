@@ -59,25 +59,25 @@ four different link functions (Logit, Probit, Gumbel, Gompertz) are fitted.
 
 Cumulative Logit model:
 <<eval=FALSE>>=
-clogit <- vglm(R4 ~ Th + Sex + Age +Age2, family = cumulative (link="logit", 
+clogit <- vglm(R4 ~ Th + Sex + Age +Age2, family = cumulative (link="logitlink", 
 parallel=TRUE))
 @
 
 Cumulative Probit model:
 <<eval=FALSE>>=
-cprobit <- vglm(R4 ~ Th + Sex + Age +Age2, family = cumulative (link="probit",
+cprobit <- vglm(R4 ~ Th + Sex + Age +Age2, family = cumulative (link="probitlink",
 parallel=TRUE))
 @
 
 Cumulative Gumbel model:
 <<eval=FALSE>>=
-cgumbel <- vglm(R4rev ~ Th + Sex + Age +Age2, family = cumulative(link="cloglog", 
+cgumbel <- vglm(R4rev ~ Th + Sex + Age +Age2, family = cumulative(link="clogloglink", 
 parallel=TRUE))
 @
 
 Cumulative Gompertz model:
 <<eval=FALSE>>=
-cgompertz <- vglm(R4 ~ Th + Sex + Age +Age2, family = cumulative(link="cloglog", 
+cgompertz <- vglm(R4 ~ Th + Sex + Age +Age2, family = cumulative(link="clogloglink", 
 parallel=TRUE))
 @
 
@@ -97,25 +97,25 @@ For comparison the four corresponding sequential models are fitted.
 
 Sequential Logit model:
 <<eval=FALSE>>=
-slogit <- vglm(R4 ~ Th + Sex + Age +Age2, family = sratio (link="logit", 
+slogit <- vglm(R4 ~ Th + Sex + Age +Age2, family = sratio (link="logitlink", 
 parallel=TRUE))
 @
 
 Sequential Probit model:
 <<eval=FALSE>>=
-sprobit <- vglm(R4 ~ Th + Sex + Age +Age2, family = sratio (link="probit", 
+sprobit <- vglm(R4 ~ Th + Sex + Age +Age2, family = sratio (link="probitlink", 
 parallel=TRUE))
 @
 
 Sequential Gumbel model:
 <<eval=FALSE>>=
-sgumbel <- vglm(R4rev ~ Th + Sex + Age +Age2, family = sratio (link="cloglog", 
+sgumbel <- vglm(R4rev ~ Th + Sex + Age +Age2, family = sratio (link="clogloglink", 
 parallel=TRUE))
 @
 
 Sequential Gompertz model:
 <<eval=FALSE>>=
-sgompertz <- vglm(R4 ~ Th + Sex + Age +Age2, family = sratio (link="cloglog",
+sgompertz <- vglm(R4 ~ Th + Sex + Age +Age2, family = sratio (link="clogloglink",
 parallel=TRUE))
 @
 

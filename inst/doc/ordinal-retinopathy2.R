@@ -16,12 +16,12 @@ data(retinopathy)
 library(VGAM)
 
 ## -----------------------------------------------------------------------------
-seqm1 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm1 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE), data = retinopathy)
 deviance(seqm1)
 
 ## -----------------------------------------------------------------------------
-seqm2 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm2 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE ~ SM + GH + BP), data = retinopathy)
 deviance(seqm2)
 
@@ -29,7 +29,7 @@ deviance(seqm2)
 1-pchisq(deviance(seqm2)-deviance(seqm1), df=1)
 
 ## -----------------------------------------------------------------------------
-seqm3 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm3 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE ~ SM + BP), data = retinopathy)
 deviance(seqm3)
 
@@ -37,7 +37,7 @@ deviance(seqm3)
 1-pchisq(deviance(seqm3)-deviance(seqm2), df=1)
 
 ## -----------------------------------------------------------------------------
-seqm4 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm4 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE ~ SM), data = retinopathy)
 deviance(seqm4)
 
@@ -45,7 +45,7 @@ deviance(seqm4)
 1-pchisq(deviance(seqm4)-deviance(seqm3), df=1)
 
 ## -----------------------------------------------------------------------------
-seqm5 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm5 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=TRUE), data = retinopathy)
 deviance(seqm5)
 

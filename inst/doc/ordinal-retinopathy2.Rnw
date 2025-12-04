@@ -38,7 +38,7 @@ Now several sequential logit models are fitted and compared by their correspondi
 is the sequential logit model with all category--specific effects, so the option "parallel=FALSE" is used.
 
 <<>>=
-seqm1 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm1 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE), data = retinopathy)
 deviance(seqm1)
 @
@@ -46,7 +46,7 @@ deviance(seqm1)
 No category--specific effect for DIAB:
 
 <<>>=
-seqm2 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm2 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE ~ SM + GH + BP), data = retinopathy)
 deviance(seqm2)
 @
@@ -59,7 +59,7 @@ Testing the removed effect:
 No category--specific effect for GH:
 
 <<>>=
-seqm3 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm3 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE ~ SM + BP), data = retinopathy)
 deviance(seqm3)
 @
@@ -72,7 +72,7 @@ Testing the removed effect:
 No category--specific effect for BP:
 
 <<>>=
-seqm4 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm4 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=FALSE ~ SM), data = retinopathy)
 deviance(seqm4)
 @
@@ -85,7 +85,7 @@ Testing the removed effect:
 No category--specific effect for GH (only global effects):
 
 <<>>=
-seqm5 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logit", 
+seqm5 <- vglm(RET ~ SM + DIAB + GH + BP, family = sratio (link="logitlink", 
 parallel=TRUE), data = retinopathy)
 deviance(seqm5)
 @

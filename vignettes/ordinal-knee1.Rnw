@@ -132,7 +132,7 @@ library(VGAM)
 @
 
 <<eval=FALSE>>=
-m.vglm <- vglm(R4 ~ Th + Sex + Age + Age2, family = cumulative (link="logit", 
+m.vglm <- vglm(R4 ~ Th + Sex + Age + Age2, family = cumulative (link="logitlink", 
 parallel=TRUE))
 summary(m.vglm)
 @

@@ -44,12 +44,13 @@ library(VGAM)
 The models differ in the option "parallel" for the used family "cumulative". 
 
 <<results='hide'>>=
-pom <- vglm(RET ~ SM + DIAB + GH + BP, family = cumulative(parallel=TRUE), 
-            data = retinopathy)
+pom <- vglm(RET ~ SM + DIAB + GH + BP, 
+            family = cumulative(parallel=TRUE), data = retinopathy)
 @
 
 <<results='hide'>>=
-ppom <- vglm(RET ~ SM + DIAB + GH + BP, family = cumulative(parallel=FALSE), 
+ppom <- vglm(RET ~ SM + DIAB + GH + BP, 
+             family = cumulative(parallel=FALSE), 
              data = retinopathy)
 @
 
